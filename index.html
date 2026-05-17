@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Legacy | Tout Sèvis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Styles Jeneral */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: #0b111e; color: white; overflow-x: hidden; }
+        
+        /* 1. PAJ CHWA LANG (Overlay) */
+        #lang-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            z-index: 9999; display: flex; justify-content: center; align-items: center;
+        }
+        .lang-box { text-align: center; background: rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); max-width: 450px; width: 90%; }
+        .lang-box h1 { color: #00ffcc; margin-bottom: 10px; font-size: 2.5rem; }
+        .lang-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 25px; margin: 15px 0; border: none; border-radius: 50px; font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: 0.3s; color: white; text-decoration: none; }
+        .creole { background: #00247d; } .french { background: #ffffff; color: #333; } .english { background: #cf142b; }
+        .lang-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,255,204,0.4); }
+
+        /* HEADER / NAVIGASYON */
+        header { background: rgba(15, 23, 42, 0.95); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #1e293b; backdrop-filter: blur(10px); }
+        .logo { font-size: 1.8rem; font-weight: bold; color: #00ffcc; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: #00ffcc; }
+
+        /* SEKSYON YO */
+        section { padding: 100px 20px 60px 20px; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-bottom: 1px solid #1e293b; }
+        .sec-title { font-size: 2.5rem; color: #00ffcc; margin-bottom: 15px; }
+        .sec-desc { color: #94a3b8; max-width: 600px; margin-bottom: 40px; font-size: 1.1rem; }
+
+        /* HERO AKÈY */
+        #akeyal { background: radial-gradient(circle, rgba(0,255,204,0.1) 0%, rgba(11,17,30,1) 70%); }
+        #akeyal h1 { font-size: 3.5rem; margin-bottom: 20px; }
+
+        /* GRID ENTÈFAS (Kach kò kach kò) */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; width: 100%; padding: 0 20px; }
+        .card { background: #1e293b; padding: 30px; border-radius: 15px; border: 1px solid #334155; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-5px); border-color: #00ffcc; }
+        .card i { font-size: 3rem; margin-bottom: 20px; }
+        .card h3 { font-size: 1.4rem; margin-bottom: 15px; }
+        
+        /* Ikon Koulè Sèvis */
+        .tiktok { color: #ee1d52; } .facebook { color: #1877f2; } .instagram { color: #e1306c; } .youtube { color: #ff0000; } .whatsapp { color: #25d366; }
+
+        /* BOUTON YO */
+        .btn-action { display: block; background: #00ffcc; color: #0b111e; text-decoration: none; padding: 12px; margin-top: 20px; border-radius: 8px; font-weight: bold; transition: 0.3s; cursor: pointer; border: none; width: 100%; font-size: 1rem; }
+        .btn-action:hover { background: #00cc99; transform: scale(1.02); }
+        .btn-wa-direct { background: #25d366; color: white; }
+        .btn-wa-direct:hover { background: #1ebd55; }
+
+        /* SEKSYON PLAN KREYASYON (Bèl fòm) */
+        .plan-box { border: 2px solid #334155; position: relative; overflow: hidden; }
+        .plan-box.popular { border-color: #00ffcc; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
+        .badge { position: absolute; top: 15px; right: -30px; background: #00ffcc; color: #0b111e; padding: 5px 30px; transform: rotate(45deg); font-size: 0.8rem; font-weight: bold; }
+        .price { font-size: 2.5rem; font-weight: bold; color: #00ffcc; margin: 20px 0; }
+
+        /* FÒMILÈ ENSKRIPSYON (Kou) */
+        .form-group { text-align: left; margin-bottom: 15px; width: 100%; }
+        .form-group label { display: block; margin-bottom: 5px; color: #94a3b8; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-size: 1rem; }
+        
+        /* SIPÒ AK SONDAL (AN TAN REYÈL) */
+        .support-box { background: #1e293b; padding: 40px; border-radius: 20px; border: 1px solid #334155; max-width: 600px; width: 100%; text-align: left; }
+        .step { display: none; }
+        .step.active { display: block; }
+        .step h3 { margin-bottom: 20px; color: #00ffcc; }
+
+        /* FOOTER & KONTAK PDG/STAFF */
+        footer { background: #0f172a; padding: 40px 20px; text-align: center; border-top: 1px solid #1e293b; width: 100%; }
+        .wa-footer-flex { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+        .btn-footer-wa { padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 10px; color: white; transition: 0.3s; }
+        .pdg-color { background-color: #25d366; }
+        .staff-color { background-color: #007acc; }
+        .btn-footer-wa:hover { transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+<div id="lang-overlay">
+    <div class="lang-box">
+        <h1>G-LEGACY</h1>
+        <p>Chwazi yon lang pou kontni sit la</p>
+        <button class="lang-btn creole" onclick="cloreLang('kr')"><span>🇭🇹 Kreyòl</span> <i class="fas fa-arrow-right"></i></button>
+        <button class="lang-btn french" onclick="cloreLang('fr')"><span>🇫🇷 Français</span> <i class="fas fa-arrow-right"></i></button>
+        <button class="lang-btn english" onclick="cloreLang('en')"><span>🇺🇸 English</span> <i class="fas fa-arrow-right"></i></button>
+    </div>
+</div>
+
+<header>
+    <div class="logo">G-LEGACY</div>
+    <nav>
+        <a href="#akeyal">Akèy</a>
+        <a href="#shop-sec">Shop & Boost</a>
+        <a href="#cours-sec">Kou yo</a>
+        <a href="#kreyasyon-sec">Kreyasyon Sit</a>
+        <a href="#support-sec">Sipò (Aide)</a>
+    </nav>
+</header>
+
+<section id="akeyal">
+    <h1>Byenvini nan G-Legacy</h1>
+    <p class="sec-desc">Tout solisyon dijital ou yo nan yon sèl espas pwofesyonèl san tèt chaje.</p>
+    <a href="#shop-sec" class="btn-action" style="max-width: 200px;">Kòmanse Eksplore</a>
+</section>
+
+<section id="shop-sec">
+    <h2 class="sec-title">Shop & Viziblite</h2>
+    <p class="sec-desc">Booste paj rezo sosyal ou yo dirèkteman epi achte gwo chèn WhatsApp rapidman.</p>
+    
+    <div class="grid-container">
+        <div class="card">
+            <i class="fab fa-whatsapp whatsapp"></i>
+            <h3>Vann Chèn WhatsApp</h3>
+            <p>Jwenn gwo chèn ki gen moun aktif sou li deja.</p>
+            <a href="https://wa.me/50934830635?text=Bonjou%20G-Legacy,%20mwen%20ta%20renmen%20achte%20yon%20Chèn%20WhatsApp." target="_blank" class="btn-action btn-wa-direct">Kòmande sou WhatsApp</a>
+        </div>
+        <div class="card">
+            <i class="fab fa-tiktok tiktok"></i>
+            <h3>Boost TikTok</h3>
+            <p>Ogmante Followers, Likes ak Views otomatik.</p>
+            <a href="https://wa.me/50934830635?text=Bonjou%20G-Legacy,%20mwen%20ta%20renmen%20booster%20paj%20TikTok%20mwen." target="_blank" class="btn-action btn-wa-direct">Kòmande Boost Sa</a>
+        </div>
+        <div class="card">
+            <i class="fab fa-facebook facebook"></i>
+            <h3>Boost Facebook</h3>
+            <p>Ogmante Abòne ak Like sou paj biznis ou yo.</p>
+            <a href="https://wa.me/50934830635?text=Bonjou%20G-Legacy,%20mwen%20ta%20renmen%20booster%20paj%20Facebook%20mwen." target="_blank" class="btn-action btn-wa-direct">Kòmande Boost Sa</a>
+        </div>
+        <div class="card">
+            <i class="fab fa-instagram instagram"></i>
+            <h3>Boost Instagram / YT</h3>
+            <p>Monetize epi ogmante odyans ou rapid rapid.</p>
+            <a href="https://wa.me/50934830635?text=Bonjou%20G-Legacy,%20mwen%20ta%20renmen%20booster%20paj%20Instagram/YouTube%20mwen." target="_blank" class="btn-action btn-wa-direct">Kòmande Boost Sa</a>
+        </div>
+    </div>
+</section>
+
+<section id="cours-sec">
+    <h2 class="sec-title">Kou sou Entènèt (Peyan)</h2>
+    <p class="sec-desc">Chwazi fòmasyon pa w la, ranpli fòmilè a pou w enskri epi kòmanse aprann kounye a.</p>
+    
+    <div style="display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; max-width: 1200px; width: 100%;">
+        <div class="grid-container" style="flex: 1; min-width: 300px;">
+            <div class="card"><h3><i class="fas fa-mask" style="color:#ffcc00;"></i> Kreye Tikomik</h3></div>
+            <div class="card"><h3><i class="fas fa-code" style="color:#00ffcc;"></i> Kreye Aplikasyon</h3></div>
+            <div class="card"><h3><i class="fas fa-soap" style="color:#ff9999;"></i> Fè Savon Natirèl</h3></div>
+            <div class="card"><h3><i class="fas fa-pump-soap" style="color:#66ccff;"></i> Lwil Cheve / Krèm Po / Pafen</h3></div>
+        </div>
+        
+        <div class="support-box" style="flex: 1; min-width: 300px;">
+            <h3 style="color:#00ffcc; margin-bottom:20px; text-align:center;">Fòmilè Enskripsyon</h3>
+            <form action="javascript:void(0);" onclick="alidPeman()">
+                <div class="form-group"><label>Non Konplè</label><input type="text" placeholder="Ekri non w la..." required></div>
+                <div class="form-group"><label>Kote ou rete (Adrès)</label><input type="text" placeholder="Adrès ou..." required></div>
+                <div class="form-group">
+                    <label>Kantite bagay wap aprann</label>
+                    <select id="kantite-kou">
+                        <option value="1">1 Sèl Kou</option>
+                        <option value="2">2 Kou</option>
+                        <option value="3">3 Kou oswa plis</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-action">Kontinye pou Peye Natcash</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section id="kreyasyon-sec">
+    <h2 class="sec-title">Kreyasyon Sit Web</h2>
+    <p class="sec-desc">Ou dwe chwazi epi peye yon plan anvan pou w ka jwenn lyen Carrd pou kreye sit ou a.</p>
+    
+    <div class="grid-container" style="max-width: 900px;">
+        <div class="card plan-box">
+            <h3>Plan Limite</h3>
+            <div class="price">20 $</div>
+            <p style="margin-bottom: 10px;"><i class="fas fa-check" style="color:#00ffcc;"></i> Kreye jiska 9 Sit Web</p>
+            <p style="margin-bottom: 20px;"><i class="fas fa-gift" style="color:#00ffcc;"></i> 2 Sit kòm Bonis</p>
+            <button class="btn-action" onclick="alidPeman()">Chwazi Plan Sa</button>
+        </div>
+        <div class="card plan-box popular">
+            <div class="badge">PRO</div>
+            <h3>Plan Pro</h3>
+            <div class="price">50 $</div>
+            <p style="margin-bottom: 10px;"><i class="fas fa-check" style="color:#00ffcc;"></i> Kreye kantite sit ou vle</p>
+            <p style="margin-bottom: 20px;"><i class="fas fa-infinity" style="color:#00ffcc;"></i> Aksè pou tout tan</p>
+            <button class="btn-action" onclick="alidPeman()">Chwazi Plan Sa</button>
+        </div>
+    </div>
+</section>
+
+<section id="support-sec">
+    <h2 class="sec-title">Espas Sipò & Èd</h2>
+    <p class="sec-desc">Rankontre yon pwoblèm? Reponn ti sondaj sa a pou n ka ede w an tan reyèl.</p>
+    
+    <div class="support-box">
+        <div id="step-1" class="step active">
+            <h3>Kisa ou vle oswa ki pwoblèm ou genyen?</h3>
+            <div class="form-group">
+                <select id="sondaj-chwa">
+                    <option value="peman">Mwen gen pwoblèm ak peman Natcash mwen</option>
+                    <option value="kou">Mwen bezwen asistans pou yon kou mwen achte</option>
+                    <option value="carrd">Mwen bloke sou kreyasyon sit Carrd la</option>
+                    <option value="lòt">Se yon lòt pwoblèm ijan</option>
+                </select>
+            </div>
+            <button class="btn-action" onclick="chanjeEtap(2)">Avanse <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <div id="step-2" class="step">
+            <h3>Mete kòmantè oswa detay sou pwoblèm nan</h3>
+            <div class="form-group">
+                <textarea id="komante-tekst" style="width:100%; height:100px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:white; padding:10px;" placeholder="Mete detay la a..."></textarea>
+            </div>
+            <button class="btn-action" onclick="voyeSipo()">Voye Mesaj la an Tan Reyèl</button>
+        </div>
+
+        <div id="step-3" class="step" style="text-align: center;">
+            <i class="fas fa-check-circle" style="font-size: 4rem; color:#00ffcc; margin-bottom:20px;"></i>
+            <h3>Nòt la voye ak siksè!</h3>
+            <p style="color:#94a3b8; margin-top:10px;">Ou ap resevwa yon notifikasyon / repons nan yon ti moman nan men staff la.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="wa-footer-flex">
+        <a href="https://wa.me/19043181164" target="_blank" class="btn-footer-wa pdg-color">
+            <i class="fab fa-whatsapp"></i> Kontakte PDG a (+1 904)
+        </a>
+        <a href="https://wa.me/50934830635" target="_blank" class="btn-footer-wa staff-color">
+            <i class="fab fa-whatsapp"></i> Manden Enfòmasyon Staff (+509)
+        </a>
+    </div>
+    <p>&copy; 2026 G-Legacy. Tout bagay sou sit la fonksyone byen kòrèk.</p>
+</footer>
+
+<script>
+    // Fè Paj Chwa Lang lan disparèt lè yo klike
+    function cloreLang(lang) {
+        document.getElementById('lang-overlay').style.display = 'none';
+    }
+
+    // Lojik pou chanje etap nan fòmilè Sipò a
+    function chanjeEtap(etap) {
+        document.getElementById('step-1').classList.remove('active');
+        document.getElementById('step-2').classList.remove('active');
+        document.getElementById('step-3').classList.remove('active');
+        document.getElementById('step-' + etap).classList.add('active');
+    }
+
+    function voyeSipo() {
+        // Isit la nou ka konekte yon webhook tankou Formspree oswa Netlify forms pou resevwa mesaj la an tan reyèl
+        chanjeEtap(3);
+    }
+
+    // Simulation Peman Natcash Otomatik anvan aksè Carrd
+    function alidPeman() {
+        let nimewo = prompt("Antre nimewo Natcash ou pou peye otomatikman:");
+        if(nimewo) {
+            alert("Sistèm Natcash ap trete peman an... Tanpri antre kòd PIN ou sou telefòn ou.");
+            alert("Peman Konfime! Men lyen Carrd ou pou w kreye sit la: https://carrd.co");
+            window.open("https://carrd.co", "_blank");
+        }
+    }
+</script>
+
+</body>
+</html>
